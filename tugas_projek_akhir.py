@@ -159,26 +159,38 @@ else:
     # ------------------------------------------
     if menu == "2. Pemilahan Sampah":
         st.header("2. Pemilahan Sampah")
-        st.markdown("Pisahkan sampah ke **Organik**, **Anorganik**, atau **B3**.")
+        st.write("Pilih jenis sampah yang ingin dipilah.")
 
-        nama_sampah = st.text_input("Nama Sampah")
-        jenis_sampah = st.selectbox("Jenis Sampah", ["Organik", "Anorganik", "B3"])
-        berat_sampah = st.number_input("Berat Sampah (kg)", 0.1, 50.0, 1.0)
+        nama = st.text_input("Nama Sampah")
+        jenis = st.selectbox(
+            "Jenis Sampah",
+            ["Organik", "Anorganik", "B3"]
+        )
+        berat = st.number_input("Berat (kg)", 0.1, 50.0, 1.0)
+
+        if jenis == "Organik":
+            st.success("🌱 Organik: sisa makanan, daun, kulit buah.")
+        elif jenis == "Anorganik":
+            st.info("♻️ Anorganik: plastik, kertas, kaleng.")
+        else:
+            st.warning("⚠️ B3: baterai, lampu, obat kedaluwarsa.")
 
         if st.button("Catat Sampah"):
-            if nama_sampah == "":
-                st.warning("Masukkan nama sampah terlebih dahulu.")
+            if nama.strip() == "":
+                st.error("Nama sampah harus diisi!")
             else:
                 st.session_state.riwayat_sampah.append({
-                    "Nama": nama_sampah,
-                    "Jenis": jenis_sampah,
-                    "Berat (kg)": berat_sampah,
+                    "Nama": nama,
+                    "Jenis": jenis,
+                    "Berat (kg)": berat
                 })
-                tambahan = int(berat_sampah * 5)
-                st.session_state.kapasitas[jenis_sampah] = min(
-                    100, st.session_state.kapasitas[jenis_sampah] + tambahan
+
+                tambahan = int(berat * 5)
+                st.session_state.kapasitas[jenis] = min(
+                    100, st.session_state.kapasitas[jenis] + tambahan
                 )
-                st.success("Data pemilahan sampah tersimpan.")
+
+                st.success("Sampah berhasil dicatat!")
 
         st.subheader("Riwayat Pemilahan")
         st.table(st.session_state.riwayat_sampah)
